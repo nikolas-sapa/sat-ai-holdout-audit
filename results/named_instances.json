@@ -1,0 +1,18 @@
+[
+ {
+  "hash": "22c8d6aa86d51e15ef5ab37479eda22b",
+  "cls": "old",
+  "family": "ordering-principle-xor",
+  "filename": "xor_op_n40_d3.cnf.xz",
+  "lympho_status": "unsat-verified",
+  "lympho_runtime": 3.19
+ },
+ {
+  "hash": "08cf53ca00dce11f5bfc02121c9bcd33",
+  "cls": "old",
+  "family": "greentao",
+  "filename": "GreenTao_2-3-5_528.cnf.xz",
+  "lympho_status": "unsat-verified",
+  "lympho_runtime": 814.18
+ }
+]

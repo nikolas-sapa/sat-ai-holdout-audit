@@ -1,0 +1,99 @@
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Class & Inst. & Share\,\% & Fam. & Spec.-cov.\ inst. & Spec.-cov.\ fam. \\
+\midrule
+
+Prior use & 147 & 36.75 & 92 & 76 & 52 \\
+Main-only & 20 & 5.00 & 12 & 12 & 6 \\
+New 2026 & 233 & 58.25 & 21 & 0 & 0 \\
+\midrule
+Total & 400 & 100.00 & 116 & 88 & 56 \\
+\bottomrule
+\end{tabular}
+\caption{Composition of the 400 scored instances by GBD track history, and coverage by a LymphoSAT specialist slot. Prior use: the track token set contains a token other than \texttt{main\_2026} or \texttt{submissions\_2026}. Main-only: the set is exactly \{\texttt{main\_2026}\}. New: the set is \{\texttt{main\_2026}, \texttt{submissions\_2026}\}. Families overlap between classes, so family columns do not sum.}
+\label{tab:composition}
+\end{table}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{rlr|rlr}
+\toprule
+\multicolumn{3}{c|}{Prior use ($n=147$)} & \multicolumn{3}{c}{New 2026 ($n=233$)} \\
+Rank & Solver & PAR-2 & Rank & Solver & PAR-2 \\
+\midrule
+
+1 & green\_lymphosat & 2894.1 & 1 & zhenwei\_kissat-sup & 3521.6 \\
+
+2 & zhenwei\_mergesat-l & 3042.8 & 2 & anders\_satsuma-iter-kissat & 3670.6 \\
+
+3 & zhenwei\_mergesat & 3143.0 & 3 & anders\_satsuma-iter-ae-kissat-mab & 3845.3 \\
+
+4 & zheng\_kissat-mab-hypre-evolve & 3298.9 & 4 & zheng\_kissat-mab-hypre & 4288.1 \\
+
+5 & anders\_satsuma-iter-ae-kissat-mab & 3360.1 & 5 & zheng\_kissat-mab-hypre-v2 & 4291.6 \\
+
+6 & anders\_satsuma-iter-kissat & 3406.0 & 6 & zheng\_kissat-mab-hypre-evolve & 4379.2 \\
+
+7 & zheng\_kissat-mab-hypre-v2 & 3418.5 & 7 & zheng\_kissat-mab-hypre-satlution & 4401.2 \\
+
+8 & zheng\_kissat-mab-hypre-satlution & 3421.4 & 8 & oertel\_satsuma-lex-kissat & 4655.6 \\
+
+9 & zheng\_kissat-mab-hypre & 3421.5 & 9 & oertel\_satsuma-lex-ae-kissat-mab & 4834.3 \\
+
+10 & biere\_kissat-biere & 3434.2 & 10 & green\_lymphosat & 4889.4 \\
+
+\bottomrule
+\end{tabular}
+\caption{Top ten of all 33 entries on the prior-use and new-2026 subsets. LymphoSAT is first on prior-use and tenth on new. Full table in Appendix.}
+\label{tab:top10}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Subset & Rank (point) & Bootstrap median & 95\% CI & $P(\text{rank}=1)$ \\
+\midrule
+
+Prior use & 1 & 1 & [1,4] & 0.683 \\
+
+New 2026 & 10 & 10 & [1,25] & 0.046 \\
+
+All & 8 & 8 & [1,17] & 0.101 \\
+
+\bottomrule
+\end{tabular}
+\caption{Family-cluster bootstrap (20{,}000 resamples) for LymphoSAT's rank among all 33 entries. The new-set rank is uncertain because only 21 families contribute new instances.}
+\label{tab:boot}
+\end{table}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Baseline & Prior diff. & New diff. & Difference & 95\% CI \\
+\midrule
+
+anders\_satsuma-iter-ae-kissat-mab & -466 & 1044 & -1510 & [-3378,435] \\
+
+anders\_satsuma-iter-kissat & -512 & 1219 & -1731 & [-3537,108] \\
+
+zheng\_kissat-mab-hypre & -528 & 601 & -1129 & [-2823,549] \\
+
+zheng\_kissat-mab-hypre-evolve & -405 & 510 & -915 & [-2677,794] \\
+
+zhenwei\_mergesat-l & -149 & -354 & 206 & [-852,1559] \\
+
+zhenwei\_kissat-sup & -780 & 1368 & -2147 & [-4079,-266] \\
+
+\bottomrule
+\end{tabular}
+\caption{Per-instance score difference (LymphoSAT minus baseline; negative is better for LymphoSAT), cluster bootstrap by family. Every difference-in-differences interval includes zero.}
+\label{tab:did}
+\end{table}

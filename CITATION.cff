@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it as below."
+title: "Historical-Family Exposure in the SAT Competition 2026 AI Track: An Independent Artifact Audit of LymphoSAT"
+authors:
+  - family-names: Sapalidis
+    given-names: Nikolas
+year: 2026
+date-released: 2026-12-20
+version: 0.1.0
+repository-code: "https://github.com/nikolas-sapa/sat-ai-holdout-audit"
+url: "https://github.com/nikolas-sapa/sat-ai-holdout-audit"
+abstract: >-
+  Independent audit of the SAT Competition 2026 Main-track AI result. The 400
+  scored instances split into 147 strict prior-use, 20 main-only, and 233 new
+  2026 submissions. The released LymphoSAT bundle covers 88 scored instances by
+  family specialist slot, all non-new and none of the 233 new instances. The
+  unverified entry ranks 1st of 33 on prior use and 10th on new instances.
+license: CC-BY-4.0

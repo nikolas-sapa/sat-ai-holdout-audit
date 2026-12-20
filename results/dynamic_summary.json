@@ -1,0 +1,96 @@
+{
+ "rows": [
+  {
+   "cls": "old",
+   "cov": true,
+   "total": 76,
+   "profiled": 75,
+   "same": 74,
+   "cross": 0,
+   "none": 1,
+   "unprofiled": 1
+  },
+  {
+   "cls": "old",
+   "cov": false,
+   "total": 71,
+   "profiled": 66,
+   "same": 0,
+   "cross": 1,
+   "none": 65,
+   "unprofiled": 5
+  },
+  {
+   "cls": "only26",
+   "cov": true,
+   "total": 12,
+   "profiled": 11,
+   "same": 11,
+   "cross": 0,
+   "none": 0,
+   "unprofiled": 1
+  },
+  {
+   "cls": "only26",
+   "cov": false,
+   "total": 8,
+   "profiled": 8,
+   "same": 0,
+   "cross": 0,
+   "none": 8,
+   "unprofiled": 0
+  },
+  {
+   "cls": "new",
+   "cov": true,
+   "total": 0,
+   "profiled": 0,
+   "same": 0,
+   "cross": 0,
+   "none": 0,
+   "unprofiled": 0
+  },
+  {
+   "cls": "new",
+   "cov": false,
+   "total": 233,
+   "profiled": 217,
+   "same": 0,
+   "cross": 14,
+   "none": 203,
+   "unprofiled": 16
+  }
+ ],
+ "totals": {
+  "total": 400,
+  "profiled": 377,
+  "same": 85,
+  "cross": 15,
+  "none": 277,
+  "unprofiled": 23
+ },
+ "perf": {
+  "new_matched": {
+   "n": 14,
+   "lympho": [
+    830.5,
+    13
+   ],
+   "kissat_sup": [
+    8571.5,
+    2
+   ]
+  },
+  "new_unmatched": {
+   "n": 203,
+   "lympho": [
+    5541.6,
+    102
+   ],
+   "kissat_sup": [
+    3417.0,
+    147
+   ]
+  }
+ }
+}

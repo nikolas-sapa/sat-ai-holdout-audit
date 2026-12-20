@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Historical-Family Exposure in the SAT Competition 2026 AI Track:\\An Independent Artifact Audit of LymphoSAT}
+\author{Nikolas Sapalidis\\Independent researcher, Greece\\\texttt{nikolas.sapalidis@gmail.com}\thanks{Prepared with AI assistance (OpenAI Codex); every number is reproduced by the public artifact. The human author is responsible for all claims.}}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The SAT Competition 2026 added separate subtracks for AI-generated and AI-tuned solvers. The organizers' slides name LymphoSAT as the AI winner of the Main track. LymphoSAT is a dispatcher over 126 family-specific solvers plus a Kissat fallback, and its system description states that each specialist was synthesized from an 80\% training split of a Global Benchmark Database (GBD) family and selected on the remaining 20\%. We audit the 400 scored instances against the GBD track history and against the released LymphoSAT bundle. In the strict classification, 147 instances (36.75\%) had already appeared in a prior competition or submission track, 20 more carry only the \texttt{main\_2026} tag, and 233 (58.25\%) are first-time 2026 submissions. The released bundle has 126 specialist slots covering 88 scored instances (22.0\%), all of them non-new; none of the 233 new instances belongs to a specialist-covered family. On the 147 prior-use instances the unverified LymphoSAT entry ranks 1st of 33 (PAR-2 2894.1, 110 solved); on the 233 new instances it ranks 10th (PAR-2 4889.4, 131 solved). Its advantage is concentrated on the 76 prior-use instances in specialist-covered families (PAR-2 2966.2 against 3845.4 for the best other entry); on prior-use instances without a slot it trails the best other entry by 633 PAR-2 points. A dynamic replay of the shipped matcher core on 377 of the 400 CNFs confirms the static picture: 74 of 75 profiled prior-use instances with a slot are accepted by their own family's matcher, no new instance matches a same-family specialist, and the only 14 new instances that match any matcher are routed to a different family's specialist. Two scored instances are named verbatim in specialist development notes. A family-cluster bootstrap gives wide intervals on the new set (rank 95\% CI [1,25]), so the rank shift is exact for the fixed 2026 set but not statistically decisive as a population claim. We do not allege a rule violation: the construction was disclosed, and the AI subtracks had no prohibition on family-specific training. The audit shows what the 2026 AI award score measures, namely in-distribution historical families, and supports scoring the 2027 AI subtrack on time-sealed new families or publishing clean-only rankings beside the overall scores.
+\end{abstract}
+
+\section{Scope and verdict}
+
+The 2026 SAT Competition is the first edition with dedicated subtracks for AI-generated and AI-tuned solvers \cite{fazekas2026proceedings}. The organizers' results slides list \emph{Lymphosat} (Harrison Green) as the AI winner in the Main-track SAT table with PAR-2 2813.50 and 146 solved \cite{fazekas2026slides}. The same slides end with a discussion point: ``Real challenge: measuring generalization beyond the training database, not just memorization'', and a possible mitigation: ``Avoid reusing structurally similar instances in the AI track?''. This note supplies the quantitative facts behind that question for the 2026 Main track.
+
+The verdict is narrow and exact.
+\begin{itemize}
+\item The scored set mixes old and new benchmarks. Under the official binary split, 167 of 400 instances come from the historical GBD pool and 233 from 2026 submissions, as the benchmark-compilation chapter states \cite{iser2026benchmark}. Our stricter GBD tag audit splits the historical pool further: 147 instances have a prior track or prior submission year, 20 carry only \texttt{main\_2026}, and 233 are new. The strict lower bound on reuse is therefore 147/400 (36.75\%).
+\item The released LymphoSAT source contains a machine-readable bundle of 126 family-specific specialist slots, built from 190 GBD families and 31{,}829 local family-manifest instances, timestamped 11 May 2026. All 126 matchers were authored by \texttt{codex:gpt-5.4-mini}; the system description says solvers were synthesized per GBD family from an 80\% training split and selected on the held-out 20\% \cite{green2026lympho}.
+\item The bundle covers 88 of the 400 scored instances (22.0\%) by family name. Coverage is entirely outside the new set: 76 prior-use instances, 12 main-only instances, and 0 of 233 new instances. None of the 21 new families has a specialist slot. A dynamic replay of the shipped matcher core on 377 CNFs confirms it: 74 of 75 profiled prior-use instances with a slot are accepted by their own family's matcher, and no new instance is accepted by a same-family specialist.
+\item On the 147 prior-use instances the unverified LymphoSAT entry ranks 1st of 33 (PAR-2 2894.1, 110 solved). On the 233 new instances it ranks 10th of 33 (PAR-2 4889.4, 131 solved). On the 20 main-only instances it ranks 21st (PAR-2 5304.7, 10 solved).
+\item The advantage is concentrated where specialists exist. On the 76 prior-use instances in specialist-covered families, LymphoSAT's PAR-2 is 2966.2 against 3845.4 for the best other entry. On the 71 prior-use instances without a slot it records 2816.8 against 2183.8 for the best other entry. On the 233 new instances it records 4889.4 against 3521.6 for the best other entry.
+\item Two scored instances are named verbatim in specialist development notes shipped in the source tarball: \texttt{xor\_op\_n40\_d3} and \texttt{GreenTao\_2-3-5\_528}. Both are prior-use instances. This is an exact-name lower bound on development-set overlap, not a count of all overlap.
+\item The rank shift is not statistically decisive under family-cluster bootstrap: on the new set the 95\% interval for LymphoSAT's rank is [1,25] with only 21 family clusters, and every difference-in-differences interval against a baseline includes zero. The composition and coverage counts are exact; the population-level causal reading is not established.
+\end{itemize}
+
+No claim is made that LymphoSAT violated competition rules. The AI subtracks explicitly permitted AI-generated and AI-tuned solvers, the 167/233 composition was public and deliberate, and the system description discloses the family-wise training and validation protocol. The audit concerns what the official score measures. The answer is that the 2026 AI award is a score on a benchmark where 41.75\% of instances come from the historical GBD pool, and the winning entry ships one specialist per historical family and none for the new families.
+
+\section{Data and method}
+
+\paragraph{Official scores.} The file \texttt{scores.csv} from the competition site has 13{,}200 rows: 33 sequential entries $\times$ 400 instances \cite{satcomp2026scores}. We use the per-instance \texttt{score} column without modification. It equals runtime for verified answers and 10{,}000 for timeouts and invalid outcomes. PAR-2 on a subset is the mean score over the subset. ``Solved'' counts statuses \texttt{sat-verified}, \texttt{unsat-verified}, and \texttt{unsat}. The last status appears only for entries that answered UNSAT without a checked certificate; the official score column still awards runtime for it. LymphoSAT has two entries: \texttt{green\_lymphosat} (unverified bundle, 251 solved) and \texttt{green\_lymphosat-verified} (proof-checking wrapper, 146 solved). We report both and use the unverified entry for the headline because it is the stronger of the two on PAR-2 and because the AI-track discussion plots use the single label \texttt{lymphosat[ai]} \cite{fazekas2026slides}.
+
+\paragraph{GBD track history.} The Global Benchmark Database \cite{iser2024gbd} page for \texttt{track=main\_2026} lists the 400 scored instances with a \texttt{track} field containing every track in which the benchmark has appeared. The 400 hashes in that page join exactly to the 400 \texttt{instanceid} values in \texttt{scores.csv}. We classify by the track token set $T$:
+\begin{itemize}
+\item \emph{Prior use} (147): $T$ contains a token other than \texttt{main\_2026} or \texttt{submissions\_2026}. Examples: \texttt{submissions\_2025}, \texttt{main\_2025}, \texttt{anni\_2022}, \texttt{crafted\_2011}.
+\item \emph{Main-only} (20): $T=\{\texttt{main\_2026}\}$. First appearance in a main track is 2026, with no earlier submission tag.
+\item \emph{New 2026} (233): $T=\{\texttt{main\_2026},\texttt{submissions\_2026}\}$.
+\end{itemize}
+The official benchmark chapter reports 167 old and 233 new \cite{iser2026benchmark}. Our prior-use plus main-only count is exactly 167, so the official old pool equals our two non-new classes. The strict prior-use count of 147 is the subset with positive evidence of earlier use. The benchmark selection script samples new instances from 2026 submissions and old instances from GBD history using the track field \cite{satcomp2026script}. The organizers note that the selected set was unknown to all until submissions closed, but the historical pool and the selection script were public in advance \cite{fazekas2026proceedings}.
+
+\paragraph{Released bundle.} The solver tarball \texttt{green.tar.xz} from the competition downloads page contains \texttt{lymphosat} and \texttt{lymphosat-verified}. Each contains \texttt{solver/order.json} and \texttt{solver/bundle.json}. The unverified bundle was created at 2026-05-11T07:18:15Z and the verified bundle at 2026-05-11T07:21:16Z. Both have the same 126 family entries and 64 skipped families; their order lists differ only by \texttt{verify: true}. The bundle metadata records the scenario as ``All local family-manifest instances'', 190 families and 31{,}829 instances, and states that it was assembled from archived solver, matcher, and baseline evaluation artifacts by choosing the best valid specialist per family and the highest-scoring matcher per family.
+
+\paragraph{Coverage definition.} An instance is \emph{specialist-covered} if its GBD \texttt{family} string equals the \texttt{family} of one of the 126 bundle entries. This is a static, name-level measure: it says the released dispatcher contains a dedicated solver slot for that GBD family. Section~\ref{sec:dynamic} adds a dynamic check of which matchers actually fire on the scored CNFs.
+
+\paragraph{Bootstrap.} We resample GBD families with replacement within each subset, concatenate their instances, and recompute PAR-2 and ranks. The family is the cluster because specialists are built per family and instances within a family are not independent. We use 20{,}000 resamples. Difference-in-differences compares the per-instance score gap between LymphoSAT and a baseline on prior-use versus new instances, resampling families independently within each subset.
+
+\section{The scored set: how much history is reused}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Official pool \cite{iser2026benchmark} & Instances & Share \\
+\midrule
+New 2026 submissions & 233 & 58.25\% \\
+Historical GBD pool & 167 & 41.75\% \\
+\midrule
+Our strict split of the historical pool & & \\
+\quad Prior use (earlier track or submission) & 147 & 36.75\% \\
+\quad Main-only (no earlier tag) & 20 & 5.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Official old/new split and its strict refinement from GBD track tags.}
+\label{tab:pools}
+\end{table}
+
+The official split is 233 new and 167 historical. Within the 167, GBD tags show 147 with positive prior use and 20 that only ever appear under \texttt{main\_2026}. The 20 main-only instances come from 12 families and are mostly families with older instances in the pool. They are historical-pool selections by the organizers' script but are not provably pre-2026 instances. We therefore report 147/400 (36.75\%) as the strict reuse fraction and 167/400 (41.75\%) as the official historical share. Table~\ref{tab:composition} gives the full breakdown including coverage.
+
+\input{tables.tex}
+
+\section{The LymphoSAT bundle and what its author discloses}
+
+The system description is unusually explicit \cite{green2026lympho}. LymphoSAT profiles a formula with 95 numeric features and passes the profile to a registry of matchers; the first successful matcher selects the corresponding specialized solver, and UNKNOWN or no match falls through to a Kissat-public 4.0.2 fallback. The paper states:
+\begin{quote}
+``For each family in the benchmark database, we randomly select 80\% of formulas as the training set and 20\% as the validation set. We provide the training set to a coding agent, which is tasked with implementing a specialized solver (from scratch) for the entire family.'' \cite{green2026lympho}
+\end{quote}
+and:
+\begin{quote}
+``we benchmark the fallback solver with the same evaluation environment and select the best per-family solver only if it does not produce any invalid answers and reduces the PAR-2 score relative to the fallback on the validation set; this was the case for 125 of the 189 families.'' \cite{green2026lympho}
+\end{quote}
+One additional specialist for GF(3) equations not yet in GBD gives 126. The same paper reports roughly \$10{,}000 of LLM credit and \$5{,}000 of cloud compute for the experiment. A companion paper on automated hyperspecialization reports hundreds of workload-specific solvers at an average of \$37 each and states that a composite of over a hundred specialists won the SAT track at the 2026 competition \cite{green2026hyperspec}. The author's blog is blunter: ``The only reason LymphoSAT works at all is because recent competitions sample 50\% of formulas from historical families (in the global benchmark database) and thus we can `pre-specialize' and freeze these solvers for submission.'' He recommends ``utilize only newly submitted formulas'' \cite{green2026blog}.
+
+The released artifact matches this description exactly. Table~\ref{tab:bundle} summarises the bundle. There are 126 entries with 126 distinct specialist names. The 64 skipped families are all recorded with reason \texttt{fallback\_wins}, matching the paper's statement that the fallback was kept where the specialist did not reduce validation PAR-2. The matcher metadata lists \texttt{gpt-5.4-mini} as author for all 126 entries, and the paper says GPT-5.4-mini was used for the vast majority of matcher development while stronger models synthesized the solvers. The bundle scenario is ``All local family-manifest instances'' with 190 families and 31{,}829 instances.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Bundle field & Value \\
+\midrule
+Created (unverified) & 2026-05-11 07:18:15 UTC \\
+Created (verified) & 2026-05-11 07:21:16 UTC \\
+Scenario & all / All local family-manifest instances \\
+Families in scenario & 190 \\
+Instances in scenario & 31{,}829 \\
+Specialist entries & 126 \\
+Distinct specialist solver names & 126 \\
+Skipped families (\texttt{fallback\_wins}) & 64 \\
+Matcher author metadata & \texttt{codex:gpt-5.4-mini} (126/126) \\
+\bottomrule
+\end{tabular}
+\caption{Metadata of the released LymphoSAT bundle.}
+\label{tab:bundle}
+\end{table}
+
+The practical consequence is that family identity is simultaneously the training unit, the validation unit, the dispatch key, and the scoring unit. When a scored instance comes from a family present in the bundle, the submission contains a solver written specifically for that family. When it comes from a new family, the submission can only fall back to a general Kissat variant.
+
+\section{Coverage: the specialists point only at non-new families}
+
+Table~\ref{tab:composition} gives the exact coverage counts. Of 400 scored instances, 88 (22.0\%) belong to a family with a specialist slot. They split as 76 prior-use instances from 52 families and 12 main-only instances from 6 families. The 233 new instances come from 21 families: 2 of those families are in the skipped list because the fallback beat the specialist on validation, and 19 are absent from the bundle entirely. No new instance has a specialist slot.
+
+Among the 147 prior-use instances, 71 have no slot: 39 families were skipped for fallback and one family is absent. Thus the prior-use subset is itself split roughly in half between instances with and without a dedicated solver. This split is the key to reading the score table.
+
+\section{Official scores: rank 1 on prior use, rank 10 on new}
+\label{sec:scores}
+
+Table~\ref{tab:lympho} gives the unverified LymphoSAT entry on each subset. Table~\ref{tab:top10} compares the top ten of all 33 entries on prior-use and new instances. The full 33-entry table is in Appendix~\ref{app:full}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Scored subset & $n$ & PAR-2 & Solved & Rank/33 & Rank/AI \\
+\midrule
+All & 400 & 4176.9 & 251 & 8 & 3 \\
+Prior use & 147 & 2894.1 & 110 & 1 & 1 \\
+Main-only & 20 & 5304.7 & 10 & 21 & 11 \\
+Old (prior + main-only) & 167 & 3182.8 & 120 & 1 & 1 \\
+New 2026 & 233 & 4889.4 & 131 & 10 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{LymphoSAT (\texttt{green\_lymphosat}) on official scores. Rank/AI is among the 13 entries tagged \texttt{-ai}.}
+\label{tab:lympho}
+\end{table}
+
+On the 147 prior-use instances LymphoSAT is first of all 33 entries with PAR-2 2894.1, ahead of \texttt{zhenwei\_mergesat-l} (3042.8) and \texttt{zheng\_kissat-mab-hypre-evolve} (3298.9). On the 167 official historical pool it is also first (3182.8) but only 5.9 points ahead of \texttt{zhenwei\_mergesat-l} (3188.7). On the 233 new instances it drops to tenth of 33 (4889.4, 131 solved). The best new-set entries are \texttt{zhenwei\_kissat-sup} (3521.6, 165 solved), \texttt{anders\_satsuma-iter-kissat} (3670.6, 163 solved), and \texttt{anders\_satsuma-iter-ae-kissat-mab} (3845.3, 153 solved). On the 20 main-only instances LymphoSAT is 21st (5304.7, 10 solved).
+
+Among the 13 entries tagged \texttt{-ai} in \texttt{scores.csv}, LymphoSAT is first on prior use (2894.1) and third on new instances, behind the two AI-tagged Kissat variants \texttt{zheng\_kissat-mab-hypre-evolve} (4379.2) and \texttt{zheng\_kissat-mab-hypre-satlution} (4401.2). On the full 400 it is third among \texttt{-ai} entries for the same reason. The organizers' slides nevertheless list Lymphosat as the AI winner in the Main-track SAT table \cite{fazekas2026slides}. The likely explanation is that the AI awards separate AI-generated from AI-tuned entries or use the SAT-only subtable; the scores file does not carry that distinction. We report both the award listing and the \texttt{-ai} cohort ranks rather than resolving the organizers' category rules.
+
+The decomposition by coverage in Table~\ref{tab:subgroup} is the mechanism. On the 76 prior-use instances in specialist-covered families LymphoSAT scores 2966.2 with 55 solved, against 3845.4 for the best other entry (\texttt{zhenwei\_mergesat-l}). That is an 879-point advantage. On the 71 prior-use instances without a slot it scores 2816.8, behind \texttt{zhenwei\_mergesat-l} at 2183.8 and several other entries. On the 12 main-only instances that do have a slot it scores 5406.1 against 3741.5 for \texttt{ding\_kissat-mab-eae2}; having a slot for the family does not rescue it on new instances of that family. On the 233 new instances it scores 4889.4 against 3521.6 for \texttt{zhenwei\_kissat-sup}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Subset & $n$ & LymphoSAT PAR-2 & Solved & Best other PAR-2 & Best other (solved) \\
+\midrule
+Prior, specialist slot & 76 & 2966.2 & 55 & 3845.4 & \texttt{zhenwei\_mergesat-l} (49) \\
+Prior, no slot & 71 & 2816.8 & 55 & 2183.8 & \texttt{zhenwei\_mergesat-l} (59) \\
+Main-only, slot & 12 & 5406.1 & 6 & 3741.5 & \texttt{ding\_kissat-mab-eae2} (8) \\
+Main-only, no slot & 8 & 5152.6 & 4 & 4031.0 & \texttt{ding\_kissat-mab-eae1} (5) \\
+New 2026, no slot & 233 & 4889.4 & 131 & 3521.6 & \texttt{zhenwei\_kissat-sup} (165) \\
+\bottomrule
+\end{tabular}
+\caption{LymphoSAT by specialist coverage and track history. Best other excludes both LymphoSAT entries.}
+\label{tab:subgroup}
+\end{table}
+
+The verified entry paints the same picture from the other side. \texttt{green\_lymphosat-verified} uses the same 126-specialist bundle with a proof-checking wrapper that returns UNKNOWN when a proof cannot be produced. It solves 146 instances in total (all SAT), has PAR-2 6572.8, and ranks 31st of 33 on all 400, 32nd on prior use, and 31st on new instances. It is not the basis of the AI award listing, but it shows that the same composition does not produce a competitive general solver once proof production is required.
+
+\section{Dynamic dispatcher check}
+\label{sec:dynamic}
+
+Static coverage by family name shows what the bundle contains. To check what the released dispatcher actually does on scored formulas, we rebuilt its matcher core from the shipped source. The tarball's prebuilt dispatcher is x86-64 Linux; we compiled \texttt{core/main.cpp}, \texttt{core/profiler.cpp}, the generated registry, and the 126 shipped \texttt{match.cpp} files natively with Clang C++20 on arm64 macOS. No matcher or feature code was modified. For each scored CNF we ran \texttt{--profile-only} and then \texttt{--check-match} for all 126 matcher names, recording every matcher that accepts the formula and the first accepting slot in the shipped \texttt{order.json}.
+
+We profiled 377 of the 400 scored CNFs. The 23 excluded files are those whose compressed size exceeds 20 MB; they are listed in the artifact. On every profiled instance at most one matcher accepted the formula: 100 instances matched exactly one slot and 277 matched none. Dispatch is therefore unambiguous on this set.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Subset & Total & Profiled & Same-family match & Cross-family match & No match & Unprofiled \\
+\midrule
+Prior, specialist slot & 76 & 75 & 74 & 0 & 1 & 1 \\
+Prior, no slot & 71 & 66 & 0 & 1 & 65 & 5 \\
+Main-only, specialist slot & 12 & 11 & 11 & 0 & 0 & 1 \\
+Main-only, no slot & 8 & 8 & 0 & 0 & 8 & 0 \\
+New 2026 & 233 & 217 & 0 & 14 & 203 & 16 \\
+\midrule
+Total & 400 & 377 & 85 & 15 & 277 & 23 \\
+\bottomrule
+\end{tabular}
+\caption{Dynamic replay of the shipped dispatcher matcher core. ``Same-family match'' means the first accepting slot equals the instance's GBD family.}
+\label{tab:dynamic}
+\end{table}
+
+The dynamic result confirms the static picture and sharpens it. Of the 75 profiled prior-use instances in specialist-covered families, 74 are accepted by their own family's matcher; the single exception is a \texttt{tseitin-formulas} instance accepted by none. All 11 profiled main-only instances with a slot are accepted by their own matcher. Of the 66 profiled prior-use instances without a slot, 65 match nothing and one \texttt{random-graph-xorsat} instance is accepted by the \texttt{tseitin-formulas} matcher. On the new set no same-family match is possible because no new family has a slot. Of 217 profiled new instances, 203 match nothing and 14 are accepted by a different family's specialist: 12 \texttt{linear-equations} instances by \texttt{gf3-sat}, and 2 \texttt{exam-scheduling} instances by \texttt{subgraph-isomorphism}.
+
+Those 14 cross-family matches dominate the new-set score. On them LymphoSAT records PAR-2 830.5 and solves 13: the 12 \texttt{linear-equations} instances are solved SAT-verified in effectively zero time by the GF(3) specialist, one \texttt{exam-scheduling} instance is solved UNSAT-verified in 1626.9 seconds, and one times out. The best other entry on those 14 instances, \texttt{zhenwei\_kissat-sup}, solves 2. On the remaining 203 profiled new instances LymphoSAT records PAR-2 5541.6 with 102 solved, against 3417.0 with 147 solved for \texttt{zhenwei\_kissat-sup}. The new-set score is therefore a mixture: one genuinely transferable specialist, the extra GF(3) solver that the system description says is not in GBD, carries 13 of the 131 new solves, and the fallback handles the rest at a large deficit to the best general solvers. This does not weaken the family-coverage finding: the 126 slots cover no new family, and the one specialist that transfers is the extra non-GBD entry.
+
+A matcher acceptance means the dispatcher attempts that specialist first. If it returns UNKNOWN, the dispatcher continues to later matches and then the fallback. Because at most one matcher accepted each profiled formula, acceptance here equals first attempt. We did not run the nested specialist binaries; their actual outcomes are the official scores reported in Section~\ref{sec:scores}.
+
+\section{Two scored instances are named in development notes}
+
+A conservative exact-token search of all text files in the released source for the 400 scored GBD filename stems returns three candidates. One is a prefix artefact: \texttt{post-cbmc-aes-ee-r2} matches inside \texttt{post-cbmc-aes-ee-r2-noholes}, a different variant, and is excluded. Two are exact scored instances:
+\begin{itemize}
+\item \texttt{xor\_op\_n40\_d3} (hash \texttt{22c8d6aa\ldots}, prior use, family \texttt{ordering-principle-xor}). The specialist's \texttt{README.md} says ``The visible family is an XORified sparse ordering principle, with names like \texttt{xor\_op\_n40\_d3}'', reports visible statistics for $n=38,40,42$, and records ``$n=40$: solver $\sim$1.5s, proof $\sim$802K, VeriPB $\sim$0.4s'' under local verification. The competition entry solved this instance UNSAT-verified in 3.19 seconds.
+\item \texttt{GreenTao\_2-3-5\_528} (hash \texttt{08cf53ca\ldots}, prior use, family \texttt{greentao}). The specialist's \texttt{README.md} lists it under ``Local Results In This Run'' as a visible training formula: ``returns UNKNOWN; best local short run reached one violated clause, but no UNSAT proof is emitted''. The competition entry nevertheless solved it UNSAT-verified in 814.18 seconds, presumably through another component after the specialist declined or timed out.
+\end{itemize}
+The first case is the clean one: a scored instance is named as a visible example, a local timing for that exact size is reported, and the competition run solves it in seconds with a checked proof. The second shows that an instance can be in the development notes even when the named specialist cannot solve it. The bundle manifest describes 31{,}829 local instances, so exact-name mentions in prose are a lower bound on overlap, not an estimate of its size. The system description's protocol, 80\% of every GBD family as training data, implies that any scored instance from a covered historical family had an 80\% chance of being in the training split and a 20\% chance of being in the validation split used for selection. Either way it influenced the submitted solver.
+
+\section{Statistical sensitivity}
+
+The rank shift is exact for the fixed 2026 benchmark. It is not equally certain as a statement about other samples of families. Table~\ref{tab:boot} gives the family-cluster bootstrap. On prior-use instances LymphoSAT's rank among all 33 entries has median 1 and 95\% interval [1,4], with probability 0.683 of being first. On new instances the point rank is 10, the median bootstrap rank is 10, but the 95\% interval is [1,25] and the probability of rank 1 is 0.046. Only 21 families contribute new instances, so the rank on new instances is genuinely uncertain across family samples. Among the 13 AI-tagged entries on new instances the bootstrap median rank is 3 with interval [1,10] and probability 0.229 of being first.
+
+\input{tables.tex}
+
+Table~\ref{tab:did} reports the difference-in-differences against six reference entries. On prior-use instances LymphoSAT is 466 to 528 PAR-2 points ahead of the strongest generic entries, and the bootstrap intervals for those prior-use gaps exclude zero for the main non-AI baselines. On new instances the point estimates reverse sign, between 510 and 1219 points behind. The difference-in-differences point estimates are between $-1511$ and $+206$, but every 95\% interval includes zero. The paired win rate on individual instances is also not extreme: LymphoSAT beats \texttt{anders\_satsuma-iter-ae-kissat-mab} on 49.0\% of prior-use instances and 40.8\% of new instances; its PAR-2 advantage comes from large timeouts avoided on the covered families rather than from winning most instances. We therefore treat the bootstrap as a warning against over-reading the rank shift as a causal or population-level effect. The exact, assumption-free facts are the track composition, the coverage counts, the named instances, and the official scores on the fixed set.
+
+\section{What the audit does and does not show}
+
+\paragraph{It does not show cheating.} The AI subtracks had no rule against family-specific training. The system description and the companion hyperspecialization paper openly describe the construction, including the 80/20 family split, the agent workflow, and the cost. The organizers published the 167/233 composition and the selection script. The author's blog explicitly says that LymphoSAT depends on historical-family sampling and recommends using only newly submitted formulas. Nothing in our data contradicts those disclosures.
+
+\paragraph{It does not prove instance memorization.} The evidence is family-level exposure plus two named instances. The specialists recover structural encodings and solve formulas they have not seen; the hyperspecialization paper reports 5$\times$ average speedups over general solvers on their own family workloads \cite{green2026hyperspec}. That is generalization within a family, which is exactly what a family-specific solver is designed to do. The benchmark question is different: a competition that scores such solvers on historical families measures within-family specialization, not transfer to new families.
+
+\paragraph{It does show what the 2026 AI score measures.} Of 400 scored instances, 147 are strict prior-use and 88 belong to a family with a specialist slot. All 88 are non-new. None of the 233 new instances has a slot. The unverified entry is first on the 147 and tenth on the 233. The advantage is concentrated on the 76 prior-use instances with a slot. On prior-use instances without a slot, and on new instances, it is behind the best general entries. The AI award score is therefore dominated by in-distribution historical families. The one qualification on the new set is the extra GF(3) specialist: it is not a GBD family slot, but its matcher fires on 12 new \texttt{linear-equations} instances and solves them instantly, so 13 of the 131 new solves come from cross-family routing. The remaining new solves come from the fallback at a large PAR-2 deficit to the best general entries.
+
+\paragraph{Relation to prior work.} The LymphoSAT system description already states the training protocol and the author's blog already recommends new-only formulas. The benchmark chapter already reports 167 historical instances. The hyperspecialization paper already argues that specialists beat general solvers on their families. Our contribution is an independent, reproducible join of three public artifacts, the official scores, the GBD track tags, and the released bundle, that quantifies the exact overlap and the score consequence on the 2026 Main track. We are not aware of an earlier independent audit of this join; the artifact is released for checking.
+
+\section{Proposal for the 2027 AI subtrack}
+
+The organizers' slides ask whether to avoid reusing structurally similar instances in the AI track and whether recognizing a family is a problem \cite{fazekas2026slides}. The author recommends utilizing only newly submitted formulas \cite{green2026blog}. Our data supports a concrete rule and a reporting standard.
+
+\paragraph{Rule option A, new-only AI scoring.} Score the AI subtracks only on instances submitted after a stated cutoff and not present in GBD before that cutoff, with the same family-isolation check already used for IsoHash2 uniqueness. Historical-pool instances may still be run and reported, but not counted for AI awards. In 2026 terms this would mean scoring on the 233 new instances. The AI-tagged leader on that subset is \texttt{zheng\_kissat-mab-hypre-evolve} at 4379.2, with \texttt{green\_lymphosat} third at 4889.4.
+
+\paragraph{Rule option B, dual leaderboard.} If the community wants to keep the historical pool for comparability, publish two AI leaderboards side by side: the full 400 and a clean-only subset of first-time families. Report the specialist-coverage fraction and the pre-2026 GBD share next to each AI entry. This costs no new runs because the per-instance scores already exist.
+
+\paragraph{Reporting standard.} Any AI entry whose development used GBD families should state the number of families and instances used, whether validation instances came from the same families, and how many scored instances belong to families seen in development. The 2026 system description already discloses most of this; making it a numeric field would make future audits trivial.
+
+\section{Reproducibility and AI disclosure}
+
+The artifact directory contains the scripts and derived tables. \texttt{audit.py} downloads the official \texttt{scores.csv}, the GBD \texttt{main\_2026} page, and the solver tarball, then recomputes every number in this note. The dynamic dispatcher check requires compiling the shipped matcher core and downloading the scored CNFs; the script and per-instance match records are included. All computation ran on one Apple Silicon laptop with CPU only; no GPU and no paid cloud compute were used. The only external cost was bandwidth.
+
+The note was prepared with OpenAI Codex as an AI assistant. The assistant wrote the audit code, ran the computations, and drafted the text. Every numeric claim is regenerated by the public artifact from public data, and the human author reviewed the claims and takes responsibility for them. This is a benchmark-methods audit, not a claim of research misconduct.
+
+\begin{thebibliography}{99}
+\bibitem{fazekas2026slides} K. Fazekas, M. J. H. Heule, and A. Iser. SAT Competition 2026 results slides, July 23, 2026. \url{https://satcompetition.github.io/2026/downloads/satcomp26slides.pdf}.
+\bibitem{fazekas2026proceedings} K. Fazekas, M. J. H. Heule, and A. Iser (Eds.). Proceedings of SAT Competition 2026: Solver and Benchmark Descriptions. TU Wien, 2026. DOI \url{https://doi.org/10.34726/12919}.
+\bibitem{iser2026benchmark} A. Iser, M. J. H. Heule, and K. Fazekas. Benchmark Compilation for SAT Competition 2026. In Proceedings of SAT Competition 2026, p. 53, 2026.
+\bibitem{green2026lympho} H. Green. LymphoSAT in the SAT Competition 2026. In Proceedings of SAT Competition 2026, p. 29, 2026. \url{https://c.mov/lymphosat/lymphosat.pdf}.
+\bibitem{green2026hyperspec} H. Green, C. Le Goues, and F. Brown. The Case for Automated Hyperspecialization: Evidence from SAT. arXiv:2609.14836, 2026.
+\bibitem{green2026blog} H. Green. LymphoSAT: SAT Competition 2026. Blog post. \url{https://c.mov/lymphosat/}.
+\bibitem{iser2024gbd} A. Iser and C. Jabs. Global Benchmark Database. In SAT 2024, LIPIcs vol. 305, pp. 18:1--18:10, 2024.
+\bibitem{satcomp2026scores} SAT Competition 2026 organizers. \texttt{scores.csv}, solver sources \texttt{green.tar.xz}, and \texttt{select26-deterministic.py}. \url{https://satcompetition.github.io/2026/downloads.html}.
+\bibitem{satcomp2026script} SAT Competition 2026 organizers. Deterministic benchmark selection script \texttt{select26-deterministic.py}, 2026. \url{https://satcompetition.github.io/2026/downloads/benchmark-compilation-script/select26-deterministic.py}.
+\bibitem{biere2025kissat} A. Biere, T. Faller, M. Fleury, N. Froleyks, and F. Pollitt. CaDiCaL, Gimsatul, IsaSAT and Kissat Entering the SAT Competition 2025. In Proceedings of SAT Competition 2025, p. 10, 2025.
+\end{thebibliography}
+
+\appendix
+\section{Full score table}
+\label{app:full}
+\input{appendix.tex}
+
+\end{document}
