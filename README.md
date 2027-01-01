@@ -5,6 +5,10 @@ Independent artifact audit of historical-family exposure in the SAT Competition 
 Paper: paper/note.pdf (LaTeX source in paper/note.tex).
 Honest score: 8.0/10. See SCORECARD.md. Not a 10/10 paper.
 
+## Correction (2027-01-01)
+
+The revised manuscript and PDF implement the C1–C6 corrections tracked in [issue #1](https://github.com/nikolas-sapa/sat-ai-holdout-audit/issues/1). Five of six difference-in-differences intervals include zero; the interval for zhenwei_kissat-sup excludes zero. The revised language corrects the numerical range and six-baseline comparison, clarifies skipped-family manifests and the exact-name search scope, flags the unresolved organizer-slide discrepancy, and distinguishes the blog's stated historical-family share from the official split. It also removes a duplicate table inclusion and clarifies that 12 new solves were routed through the GF(3) specialist and one through subgraph-isomorphism; no claim is made about unprofiled fallback outcomes. The original published data and scripts remain unchanged. No rule violation or instance memorization is alleged.
+
 ## Headline numbers
 
 - Scored set: 400 instances. Official split: 233 new 2026 submissions, 167 historical GBD pool.
